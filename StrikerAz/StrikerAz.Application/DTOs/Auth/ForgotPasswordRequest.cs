@@ -1,0 +1,3 @@
+﻿public record ForgotPasswordRequest(
+    string Email
+);

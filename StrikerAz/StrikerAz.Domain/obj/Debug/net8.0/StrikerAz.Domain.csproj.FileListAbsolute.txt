@@ -1,0 +1,15 @@
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\bin\Debug\net8.0\StrikerAz.Domain.deps.json
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\bin\Debug\net8.0\StrikerAz.Domain.runtimeconfig.json
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\bin\Debug\net8.0\StrikerAz.Domain.dll
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\bin\Debug\net8.0\StrikerAz.Domain.pdb
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\StrikerAz.Domain.csproj.AssemblyReference.cache
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\StrikerAz.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\StrikerAz.Domain.AssemblyInfoInputs.cache
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\StrikerAz.Domain.AssemblyInfo.cs
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\StrikerAz.Domain.csproj.CoreCompileInputs.cache
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\StrikerAz.Domain.sourcelink.json
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\StrikerAz.Domain.dll
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\refint\StrikerAz.Domain.dll
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\StrikerAz.Domain.pdb
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\StrikerAz.Domain.genruntimeconfig.cache
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\obj\Debug\net8.0\ref\StrikerAz.Domain.dll

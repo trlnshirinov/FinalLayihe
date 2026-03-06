@@ -1,0 +1,12 @@
+  Geri yüklenecek projeler belirleniyor...
+  Geri yükleme için tüm projeler güncel.
+  StrikerAz.Domain -> C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Domain\bin\Debug\net8.0\StrikerAz.Domain.dll
+  StrikerAz.Application -> C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Application\bin\Debug\net8.0\StrikerAz.Application.dll
+  StrikerAz.Infrastructure -> C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz.Infrastructure\bin\Debug\net8.0\StrikerAz.Infrastructure.dll
+  StrikerAz.API -> C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\StrikerAz.API.dll
+
+Oluşturma başarılı oldu.
+    0 Uyarı
+    0 Hata
+
+Geçen Süre 00:00:01.53
