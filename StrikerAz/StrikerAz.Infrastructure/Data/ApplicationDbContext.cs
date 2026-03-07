@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.EntityFrameworkCore;
+using StrikerAz.Domain.Entities;
 
 public class ApplicationDbContext : DbContext
 {
@@ -15,7 +16,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Notification> Notifications { get; set; }
     public DbSet<RefreshToken> RefreshTokens { get; set; }
     public DbSet<BlacklistedToken> BlacklistedTokens { get; set; }
-    public DbSet<StrikerAz.Domain.Entities.MatchRequest> MatchRequests { get; set; }
+    public DbSet<MatchRequest> MatchRequests { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

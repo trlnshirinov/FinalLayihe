@@ -3,6 +3,7 @@ import { teamsApi } from '../api/agent';
 import type { TeamSummary } from '../types';
 import TeamCard from '../components/TeamCard';
 import CreateTeamModal from '../components/CreateTeamModal';
+import { useAuth } from '../context/AuthContext';
 import { Plus, Search } from 'lucide-react';
 
 const POSITIONS = ['', 'Qapıçı', 'Müdafiəçi', 'Yarımmüdafiəçi', 'Hücumçu', 'Qanad'];
@@ -13,12 +14,14 @@ const SORT_OPTIONS = [
 ];
 
 const TeamsPage = () => {
+    const { refreshMyTeam } = useAuth();
     const [teams, setTeams] = useState<TeamSummary[]>([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
     const [position, setPosition] = useState('');
     const [sortBy, setSortBy] = useState('');
     const [showCreate, setShowCreate] = useState(false);
+
 
     const fetchTeams = useCallback(async () => {
         setLoading(true);
@@ -87,7 +90,7 @@ const TeamsPage = () => {
             )}
 
             {showCreate && (
-                <CreateTeamModal onClose={() => setShowCreate(false)} onCreated={fetchTeams} />
+                <CreateTeamModal onClose={() => setShowCreate(false)} onCreated={async () => { await refreshMyTeam(); fetchTeams(); }} />
             )}
         </div>
     );

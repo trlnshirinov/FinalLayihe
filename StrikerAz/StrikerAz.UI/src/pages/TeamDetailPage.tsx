@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { teamsApi } from '../api/agent';
+import { teamsApi, matchRequestsApi } from '../api/agent';
 import { useAuth } from '../context/AuthContext';
 import type { TeamDetail, JoinRequestResponse } from '../types';
-import { ArrowLeft, Users, User, CheckCircle, XCircle, Send, Trash2, Edit2 } from 'lucide-react';
+import { ArrowLeft, Users, User, CheckCircle, XCircle, Send, Trash2, Edit2, Swords, MapPin, MessageSquare, Calendar } from 'lucide-react';
 
 const TeamDetailPage = () => {
     const { teamId } = useParams<{ teamId: string }>();
     const navigate = useNavigate();
-    const { user } = useAuth();
+    const { user, myTeamId } = useAuth();
     const [team, setTeam] = useState<TeamDetail | null>(null);
     const [requests, setRequests] = useState<JoinRequestResponse[]>([]);
     const [loading, setLoading] = useState(true);
@@ -17,8 +17,18 @@ const TeamDetailPage = () => {
     const [actionMsg, setActionMsg] = useState('');
     const [error, setError] = useState('');
 
+    // ─── Challenge state ───────────────────────────────────────────────────────
+    const [showChallenge, setShowChallenge] = useState(false);
+    const [matchDate, setMatchDate] = useState('');
+    const [challengeLocation, setChallengeLocation] = useState('');
+    const [challengeMessage, setChallengeMessage] = useState('');
+    const [challenging, setChallenging] = useState(false);
+    const [challengeError, setChallengeError] = useState('');
+    const [challengeSuccess, setChallengeSuccess] = useState('');
+
     const isCaptain = user && team && user.userId === team.captain.userId;
     const isInRoster = user && team && team.roster.some(m => m.userId === user.userId);
+    const canChallenge = !isCaptain && !isInRoster && myTeamId && myTeamId !== teamId;
 
     useEffect(() => {
         if (!teamId) return;
@@ -26,10 +36,6 @@ const TeamDetailPage = () => {
             try {
                 const res = await teamsApi.getById(teamId);
                 setTeam(res.data);
-                if (isCaptain) {
-                    const reqs = await teamsApi.getRequests(teamId);
-                    setRequests(reqs.data);
-                }
             } catch {
                 setError('Komanda tapılmadı.');
             } finally {
@@ -39,7 +45,6 @@ const TeamDetailPage = () => {
         load();
     }, [teamId]);
 
-    // fetch requests when captain status known
     useEffect(() => {
         if (isCaptain && teamId) {
             teamsApi.getRequests(teamId).then(r => setRequests(r.data)).catch(() => { });
@@ -94,6 +99,34 @@ const TeamDetailPage = () => {
         }
     };
 
+    const handleChallenge = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setChallengeError('');
+        setChallengeSuccess('');
+        if (!matchDate || !challengeLocation) {
+            setChallengeError('Tarix və yer mütləq doldurulmalıdır.');
+            return;
+        }
+        setChallenging(true);
+        try {
+            await matchRequestsApi.create({
+                targetTeamId: teamId!,
+                matchDate: new Date(matchDate).toISOString(),
+                location: challengeLocation,
+                message: challengeMessage,
+            });
+            setChallengeSuccess('Oyun dəvəti uğurla göndərildi! ✅');
+            setMatchDate('');
+            setChallengeLocation('');
+            setChallengeMessage('');
+            setTimeout(() => setShowChallenge(false), 2000);
+        } catch (err: any) {
+            setChallengeError(err?.response?.data?.message || 'Dəvət göndərilmədi. Yenidən cəhd edin.');
+        } finally {
+            setChallenging(false);
+        }
+    };
+
     if (loading) return (
         <div className="page-content">
             <div className="loading-wrapper"><div className="spinner" /><span>Yüklənir...</span></div>
@@ -127,12 +160,31 @@ const TeamDetailPage = () => {
                         <h1 className="team-detail-title">{team.name}</h1>
                         <p style={{ color: 'var(--text-secondary)', marginTop: 8, fontSize: '0.95rem' }}>{team.description}</p>
                     </div>
-                    {isCaptain && (
-                        <div style={{ display: 'flex', gap: 8 }}>
-                            <button className="btn btn-ghost btn-sm"><Edit2 size={14} /> Redaktə</button>
-                            <button className="btn btn-danger btn-sm" onClick={handleDelete}><Trash2 size={14} /> Sil</button>
-                        </div>
-                    )}
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                        {isCaptain && (
+                            <>
+                                <button className="btn btn-ghost btn-sm"><Edit2 size={14} /> Redaktə</button>
+                                <button className="btn btn-danger btn-sm" onClick={handleDelete}><Trash2 size={14} /> Sil</button>
+                            </>
+                        )}
+                        {canChallenge && (
+                            <button
+                                onClick={() => { setShowChallenge(!showChallenge); setChallengeError(''); setChallengeSuccess(''); }}
+                                style={{
+                                    display: 'flex', alignItems: 'center', gap: 6,
+                                    padding: '8px 16px', borderRadius: 10, border: 'none',
+                                    background: showChallenge ? 'rgba(249,115,22,0.15)' : 'linear-gradient(135deg, #f97316, #ef4444)',
+                                    color: showChallenge ? '#f97316' : '#fff',
+                                    fontWeight: 700, fontSize: '0.875rem', cursor: 'pointer',
+                                    transition: 'all 0.2s',
+                                    outline: showChallenge ? '1px solid #f97316' : 'none',
+                                }}
+                            >
+                                <Swords size={16} />
+                                {showChallenge ? 'Formu Bağla' : 'Oyun Dəvəti Göndər'}
+                            </button>
+                        )}
+                    </div>
                 </div>
 
                 <div className="team-detail-meta">
@@ -154,6 +206,89 @@ const TeamDetailPage = () => {
                     {team.openPositions.map(p => <span key={p} className="position-badge">{p}</span>)}
                 </div>
             </div>
+
+            {/* ─── Challenge Form (inline, collapsible) ─── */}
+            {canChallenge && showChallenge && (
+                <div style={{
+                    background: 'var(--bg-card)', border: '1px solid rgba(249,115,22,0.3)',
+                    borderRadius: 16, padding: 24, marginBottom: 24,
+                    boxShadow: '0 0 0 1px rgba(249,115,22,0.1)'
+                }}>
+                    <h3 style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
+                        ⚔️ <span>{team.name}</span> komandasına oyun dəvəti
+                    </h3>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: 20 }}>
+                        Dəvəti qəbul etdikdə hər iki komanda oyun oynaya bilər.
+                    </p>
+
+                    <form onSubmit={handleChallenge} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                            <div className="form-group" style={{ margin: 0 }}>
+                                <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                                    <Calendar size={13} /> Oyun Tarixi və Saatı
+                                </label>
+                                <input
+                                    type="datetime-local"
+                                    className="form-input"
+                                    value={matchDate}
+                                    onChange={e => setMatchDate(e.target.value)}
+                                    min={new Date().toISOString().slice(0, 16)}
+                                    required
+                                />
+                            </div>
+                            <div className="form-group" style={{ margin: 0 }}>
+                                <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                                    <MapPin size={13} /> Yer / Meydan
+                                </label>
+                                <input
+                                    type="text"
+                                    className="form-input"
+                                    placeholder="Məs: Baku City Stadium, Sahə 3"
+                                    value={challengeLocation}
+                                    onChange={e => setChallengeLocation(e.target.value)}
+                                    maxLength={255}
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <div className="form-group" style={{ margin: 0 }}>
+                            <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                                <MessageSquare size={13} /> Əlavə mesaj (istəyə bağlı)
+                            </label>
+                            <textarea
+                                className="form-input"
+                                placeholder="Əlavə məlumat, şərtlər..."
+                                value={challengeMessage}
+                                onChange={e => setChallengeMessage(e.target.value)}
+                                rows={2}
+                                maxLength={1000}
+                                style={{ resize: 'vertical' }}
+                            />
+                        </div>
+
+                        {challengeError && (
+                            <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 8, padding: '10px 14px', color: '#ef4444', fontSize: '0.85rem' }}>
+                                {challengeError}
+                            </div>
+                        )}
+                        {challengeSuccess && (
+                            <div style={{ background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', borderRadius: 8, padding: '10px 14px', color: '#22c55e', fontSize: '0.85rem' }}>
+                                {challengeSuccess}
+                            </div>
+                        )}
+
+                        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+                            <button type="button" className="btn btn-ghost" onClick={() => setShowChallenge(false)}>
+                                Ləğv et
+                            </button>
+                            <button type="submit" className="btn btn-primary" disabled={challenging} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                                {challenging ? 'Göndərilir...' : <><Send size={15} /> Dəvət Göndər</>}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            )}
 
             <div className="team-sections">
                 {/* Roster */}
@@ -212,11 +347,7 @@ const TeamDetailPage = () => {
                             <h2 className="section-title"><Send size={18} /> Müraciət et</h2>
                             <div className="form-group">
                                 <label className="form-label">Mövqeniz</label>
-                                <select
-                                    className="form-select"
-                                    value={position}
-                                    onChange={e => setPosition(e.target.value)}
-                                >
+                                <select className="form-select" value={position} onChange={e => setPosition(e.target.value)}>
                                     <option value="">Mövqe seçin...</option>
                                     <option value="Goalkeeper">Qapıçı</option>
                                     <option value="Defender">Müdafiəçi</option>

@@ -3,6 +3,7 @@
     Task<TeamDetailResponse> CreateTeamAsync(Guid userId, CreateTeamRequest request);
     Task<List<TeamSummaryResponse>> GetTeamsAsync(string? search, string? position, string? sortBy);
     Task<TeamDetailResponse> GetTeamByIdAsync(Guid teamId);
+    Task<TeamDetailResponse?> GetMyTeamAsync(Guid userId);
     Task<TeamDetailResponse> UpdateTeamAsync(Guid userId, Guid teamId, UpdateTeamRequest request);
     Task DeleteTeamAsync(Guid userId, Guid teamId);
     Task ApplyToTeamAsync(Guid userId, Guid teamId, ApplyToTeamRequest request);

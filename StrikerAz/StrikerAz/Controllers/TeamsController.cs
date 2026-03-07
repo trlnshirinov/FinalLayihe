@@ -39,6 +39,15 @@ public class TeamsController : ControllerBase
         }
     }
 
+    [HttpGet("my")]
+    public async Task<ActionResult<TeamDetailResponse>> GetMyTeam()
+    {
+        var userId = GetCurrentUserId();
+        var team = await _teamService.GetMyTeamAsync(userId);
+        if (team == null) return NotFound(new { error = "You are not a captain of any team" });
+        return Ok(team);
+    }
+
     [HttpGet]
     public async Task<ActionResult<List<TeamSummaryResponse>>> GetTeams(
         [FromQuery] string? search,

@@ -1,10 +1,10 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { authApi } from '../api/agent';
-import { Bell, Users, User, LogOut, Zap } from 'lucide-react';
+import { Bell, Users, User, LogOut } from 'lucide-react';
 
 const Navbar = () => {
-    const { logout } = useAuth();
+    const { logout, unreadCount } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -36,9 +36,25 @@ const Navbar = () => {
                 <button
                     className={`nav-link${isActive('/notifications') ? ' active' : ''}`}
                     onClick={() => navigate('/notifications')}
+                    style={{ position: 'relative' }}
                 >
                     <Bell size={16} />
                     Bildirişlər
+                    {unreadCount > 0 && (
+                        <span style={{
+                            position: 'absolute',
+                            top: 2, right: 2,
+                            background: '#ef4444',
+                            color: '#fff',
+                            borderRadius: '50%',
+                            width: 18, height: 18,
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            fontSize: '0.65rem', fontWeight: 700,
+                            lineHeight: 1, minWidth: 18,
+                        }}>
+                            {unreadCount > 99 ? '99+' : unreadCount}
+                        </span>
+                    )}
                 </button>
 
                 <button

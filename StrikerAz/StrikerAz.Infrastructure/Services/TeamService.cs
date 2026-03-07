@@ -112,6 +112,27 @@ public class TeamService : ITeamService
         );
     }
 
+    public async Task<TeamDetailResponse?> GetMyTeamAsync(Guid userId)
+    {
+        var team = await _context.Teams
+            .Include(t => t.Captain)
+            .Include(t => t.Members)
+            .ThenInclude(m => m.User)
+            .FirstOrDefaultAsync(t => t.CaptainId == userId);
+
+        if (team == null) return null;
+
+        return new TeamDetailResponse(
+            team.Id,
+            team.Name,
+            team.Description,
+            new CaptainInfo(team.Captain.Id, team.Captain.FullName),
+            team.Members.Select(m => new RosterMember(m.User.Id, m.User.FullName, m.Position)).ToList(),
+            GetOpenPositions(team),
+            GetAverageAge(team)
+        );
+    }
+
     public async Task<TeamDetailResponse> UpdateTeamAsync(Guid userId, Guid teamId, UpdateTeamRequest request)
     {
         var team = await _context.Teams.FindAsync(teamId);
@@ -170,10 +191,13 @@ public class TeamService : ITeamService
         _context.JoinRequests.Add(joinRequest);
         await _context.SaveChangesAsync();
 
-        // Send notification to captain
-        await _notificationService.CreateNotificationAsync(
+        // Send typed notification to captain so they can accept/reject from notifications page
+        await _notificationService.CreateTypedNotificationAsync(
             team.CaptainId,
-            $"{user.FullName} has applied to join {team.Name} as {request.Position}"
+            $"{user.FullName} komandanıza {request.Position} mövqeyindən qoşulmaq üçün müraciət etdi.",
+            "JoinRequest",
+            joinRequest.Id,
+            teamId
         );
     }
 

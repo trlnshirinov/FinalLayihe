@@ -115,4 +115,40 @@ export interface NotificationItem {
     message: string;
     isRead: boolean;
     createdAt: string;
+    type?: string;           // e.g. "JoinRequest"
+    relatedId?: string;      // e.g. JoinRequest ID
+    relatedTeamId?: string;  // e.g. Team ID
 }
+
+// ─── Match Request Types ──────────────────────────────────────────────────────
+export interface MatchRequestTeamInfo {
+    id: string;
+    name: string;
+    captainName: string;
+}
+
+export interface MatchRequestItem {
+    id: string;
+    requesterTeamId: string;
+    requesterTeam: MatchRequestTeamInfo;
+    targetTeamId: string;
+    targetTeam: MatchRequestTeamInfo;
+    matchDate: string;
+    location: string;
+    message: string;
+    status: 'Pending' | 'Accepted' | 'Rejected';
+    createdAt: string;
+    processedAt?: string;
+}
+
+export interface CreateMatchRequest {
+    targetTeamId: string;
+    matchDate: string;
+    location: string;
+    message: string;
+}
+
+export interface RespondMatchRequest {
+    status: 'Accepted' | 'Rejected';
+}
+

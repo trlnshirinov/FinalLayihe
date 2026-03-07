@@ -2,5 +2,8 @@
     Guid Id,
     string Message,
     bool IsRead,
-    DateTime CreatedAt
+    DateTime CreatedAt,
+    string? Type,
+    Guid? RelatedId,
+    Guid? RelatedTeamId
 );

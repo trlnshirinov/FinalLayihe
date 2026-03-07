@@ -183,6 +183,36 @@
     ]
   },
   {
+    "ContainingType": "NotificationsController",
+    "Method": "MarkAllRead",
+    "RelativePath": "api/notifications/mark-read",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "NotificationsController",
+    "Method": "GetUnreadCount",
+    "RelativePath": "api/notifications/unread-count",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Int32",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "ProfileController",
     "Method": "GetMyProfile",
     "RelativePath": "api/profile/me",
@@ -451,6 +481,26 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "TeamsController",
+    "Method": "GetMyTeam",
+    "RelativePath": "api/teams/my",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "TeamDetailResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "StrikerAz.Controllers.WeatherForecastController",

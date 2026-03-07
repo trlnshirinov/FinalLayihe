@@ -27,4 +27,20 @@ public class NotificationsController : ControllerBase
         var notifications = await _notificationService.GetNotificationsAsync(userId);
         return Ok(notifications);
     }
+
+    [HttpGet("unread-count")]
+    public async Task<ActionResult<int>> GetUnreadCount()
+    {
+        var userId = GetCurrentUserId();
+        var count = await _notificationService.GetUnreadCountAsync(userId);
+        return Ok(new { count });
+    }
+
+    [HttpPost("mark-read")]
+    public async Task<ActionResult> MarkAllRead()
+    {
+        var userId = GetCurrentUserId();
+        await _notificationService.MarkAllReadAsync(userId);
+        return Ok(new { message = "All notifications marked as read" });
+    }
 }

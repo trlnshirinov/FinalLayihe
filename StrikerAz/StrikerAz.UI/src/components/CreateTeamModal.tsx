@@ -27,7 +27,8 @@ const CreateTeamModal = ({ onClose, onCreated }: Props) => {
         setError('');
         setLoading(true);
         try {
-            await teamsApi.create(form);
+            const res = await teamsApi.create(form);
+            localStorage.setItem('myTeamId', res.data.id);
             onCreated();
             onClose();
         } catch (err: any) {

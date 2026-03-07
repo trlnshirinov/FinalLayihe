@@ -5,7 +5,8 @@ import type {
     UserProfile, UpdateProfileRequest,
     TeamSummary, TeamDetail, CreateTeamRequest, UpdateTeamRequest,
     ApplyToTeamRequest, JoinRequestResponse,
-    NotificationItem
+    NotificationItem,
+    MatchRequestItem, CreateMatchRequest, RespondMatchRequest
 } from '../types';
 
 const agent = axios.create({
@@ -76,6 +77,8 @@ export const teamsApi = {
         agent.get<TeamSummary[]>('/teams', { params }),
     getById: (teamId: string) =>
         agent.get<TeamDetail>(`/teams/${teamId}`),
+    getMyTeam: () =>
+        agent.get<TeamDetail>('/teams/my'),
     create: (data: CreateTeamRequest) =>
         agent.post<TeamDetail>('/teams', data),
     update: (teamId: string, data: UpdateTeamRequest) =>
@@ -95,6 +98,18 @@ export const teamsApi = {
 // ─── Notifications API ────────────────────────────────────────────────────────
 export const notificationsApi = {
     getAll: () => agent.get<NotificationItem[]>('/notifications'),
+    getUnreadCount: () => agent.get<{ count: number }>('/notifications/unread-count'),
+    markAllRead: () => agent.post('/notifications/mark-read', {}),
+};
+
+// ─── Match Requests API ───────────────────────────────────────────────────────
+export const matchRequestsApi = {
+    create: (data: CreateMatchRequest) =>
+        agent.post<MatchRequestItem>('/matchrequests', data),
+    getTeamRequests: (teamId: string) =>
+        agent.get<MatchRequestItem[]>(`/matchrequests/team/${teamId}`),
+    respond: (id: string, data: RespondMatchRequest) =>
+        agent.put<MatchRequestItem>(`/matchrequests/${id}/respond`, data),
 };
 
 export default agent;
