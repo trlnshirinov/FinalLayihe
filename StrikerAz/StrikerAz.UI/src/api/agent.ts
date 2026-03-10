@@ -6,7 +6,11 @@ import type {
     TeamSummary, TeamDetail, CreateTeamRequest, UpdateTeamRequest,
     ApplyToTeamRequest, JoinRequestResponse,
     NotificationItem,
-    MatchRequestItem, CreateMatchRequest, RespondMatchRequest
+    MatchRequestItem, CreateMatchRequest, RespondMatchRequest,
+    MatchListingItem, CreateMatchListing, PlayerSummary,
+    UserAdminResponse, CarouselItemResponse,
+    ReportResponse,
+    ResolveReportRequest
 } from '../types';
 
 const agent = axios.create({
@@ -69,6 +73,14 @@ export const profileApi = {
     getMe: () => agent.get<UserProfile>('/profile/me'),
     updateMe: (data: UpdateProfileRequest) =>
         agent.put<UserProfile>('/profile/me', data),
+    uploadImage: (file: File) => {
+        const formData = new FormData();
+        formData.append('file', file);
+        return agent.post<{ imageUrl: string }>('/profile/upload-image', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
+    },
+    ratePlayer: (id: string, score: number) => agent.post(`/profile/${id}/rate`, { score }),
 };
 
 // ─── Teams API ────────────────────────────────────────────────────────────────
@@ -93,6 +105,15 @@ export const teamsApi = {
         agent.post(`/teams/${teamId}/requests/${requestId}/accept`),
     rejectRequest: (teamId: string, requestId: string) =>
         agent.post(`/teams/${teamId}/requests/${requestId}/reject`),
+    uploadLogo: (teamId: string, file: File) => {
+        const formData = new FormData();
+        formData.append('file', file);
+        return agent.post<{ logoUrl: string }>(`/teams/${teamId}/upload-logo`, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
+    },
+    removeMember: (teamId: string, memberId: string) =>
+        agent.delete(`/teams/${teamId}/members/${memberId}`),
 };
 
 // ─── Notifications API ────────────────────────────────────────────────────────
@@ -110,6 +131,44 @@ export const matchRequestsApi = {
         agent.get<MatchRequestItem[]>(`/matchrequests/team/${teamId}`),
     respond: (id: string, data: RespondMatchRequest) =>
         agent.put<MatchRequestItem>(`/matchrequests/${id}/respond`, data),
+};
+
+// ─── Match Listings API ───────────────────────────────────────────────────────
+export const matchListingsApi = {
+    getAll: () => agent.get<MatchListingItem[]>('/matchlistings'),
+    upsert: (data: CreateMatchListing) => agent.post<MatchListingItem>('/matchlistings', data),
+    remove: () => agent.delete('/matchlistings'),
+};
+
+export const playersApi = {
+    getAll: () => agent.get<PlayerSummary[]>('/profile/players'),
+};
+
+// ─── Admin API ────────────────────────────────────────────────────────────────
+export const adminApi = {
+    getUsers: () => agent.get<UserAdminResponse[]>('/admin/users'),
+    toggleBan: (id: string) => agent.post<{ message: string, isBanned: boolean }>(`/admin/users/${id}/ban-toggle`),
+    createCarousel: (formData: FormData) => agent.post('/admin/carousel', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+    }),
+    updateCarousel: (id: string, formData: FormData) => agent.put(`/admin/carousel/${id}`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+    }),
+    deleteCarousel: (id: string) => agent.delete(`/admin/carousel/${id}`),
+    toggleAdmin: (id: string) => agent.post<{ message: string, role: string }>(`/admin/users/${id}/toggle-admin`),
+    getReports: () => agent.get<ReportResponse[]>('/admin/reports'),
+    resolveReport: (id: string, data: ResolveReportRequest) => agent.post<{ message: string }>(`/admin/reports/${id}/resolve`, data),
+};
+
+// ─── Carousel API ─────────────────────────────────────────────────────────────
+export const carouselApi = {
+    getAll: () => agent.get<CarouselItemResponse[]>('/carousel'),
+};
+
+// ─── Reports API ──────────────────────────────────────────────────────────────
+export const reportsApi = {
+    reportUser: (id: string, reason: string) => agent.post<{ message: string }>(`/reports/user/${id}`, { reason }),
+    reportTeam: (id: string, reason: string) => agent.post<{ message: string }>(`/reports/team/${id}`, { reason }),
 };
 
 export default agent;

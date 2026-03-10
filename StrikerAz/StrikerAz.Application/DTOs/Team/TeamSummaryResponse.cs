@@ -6,5 +6,6 @@
     int CurrentPlayerCount,
     int TargetPlayerCount,
     List<string> OpenPositions,
-    double AverageAge
+    double AverageAge,
+    string? LogoUrl
 );

@@ -10,4 +10,5 @@
     Task<List<JoinRequestResponse>> GetTeamRequestsAsync(Guid userId, Guid teamId);
     Task AcceptJoinRequestAsync(Guid userId, Guid teamId, Guid requestId);
     Task RejectJoinRequestAsync(Guid userId, Guid teamId, Guid requestId);
+    Task RemoveMemberAsync(Guid userId, Guid teamId, Guid memberId);
 }

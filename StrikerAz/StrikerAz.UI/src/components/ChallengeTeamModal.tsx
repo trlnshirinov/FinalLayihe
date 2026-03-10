@@ -5,11 +5,13 @@ import { X, MapPin, Calendar, MessageSquare, Send } from 'lucide-react';
 interface Props {
     targetTeamId: string;
     targetTeamName: string;
+    preferredDays?: string[];
+    preferredTimes?: string[];
     onClose: () => void;
     onSuccess: () => void;
 }
 
-const ChallengeTeamModal = ({ targetTeamId, targetTeamName, onClose, onSuccess }: Props) => {
+const ChallengeTeamModal = ({ targetTeamId, targetTeamName, preferredDays, preferredTimes, onClose, onSuccess }: Props) => {
     const [matchDate, setMatchDate] = useState('');
     const [location, setLocation] = useState('');
     const [message, setMessage] = useState('');
@@ -23,11 +25,43 @@ const ChallengeTeamModal = ({ targetTeamId, targetTeamName, onClose, onSuccess }
             setError('Tarix və yer mütləq doldurulmalıdır.');
             return;
         }
+
+        const selectedDate = new Date(matchDate);
+
+        // Validate Preferred Days
+        if (preferredDays && preferredDays.length > 0) {
+            const daysMap = ['Bazar', 'Bazar ertəsi', 'Çərşənbə axşamı', 'Çərşənbə', 'Cümə axşamı', 'Cümə', 'Şənbə'];
+            const selectedDayStr = daysMap[selectedDate.getDay()];
+            if (!preferredDays.includes(selectedDayStr)) {
+                setError(`Seçdiyiniz gün komandanın tələblərinə uyğun deyil. Uyğun günlər: ${preferredDays.join(', ')}`);
+                return;
+            }
+        }
+
+        // Validate Preferred Times
+        if (preferredTimes && preferredTimes.length > 0) {
+            const h = selectedDate.getHours();
+            let selectedTimeCategory = '';
+            if (h >= 8 && h < 12) selectedTimeCategory = 'Səhər (08:00 - 12:00)';
+            else if (h >= 12 && h < 18) selectedTimeCategory = 'Günorta (12:00 - 18:00)';
+            else if (h >= 18 && h < 22) selectedTimeCategory = 'Axşam (18:00 - 22:00)';
+            else if (h >= 22 || h < 2) selectedTimeCategory = 'Gecə (22:00 - 02:00)';
+            else {
+                setError(`Seçdiyiniz saat aralığı komanda tərəfindən qəbul edilmir.`);
+                return;
+            }
+
+            if (!preferredTimes.includes(selectedTimeCategory)) {
+                setError(`Seçdiyiniz saat komandanın tələblərinə uyğun deyil. Uyğun saatlar: ${preferredTimes.join(', ')}`);
+                return;
+            }
+        }
+
         setLoading(true);
         try {
             await matchRequestsApi.create({
                 targetTeamId,
-                matchDate: new Date(matchDate).toISOString(),
+                matchDate: selectedDate.toISOString(),
                 location,
                 message,
             });
@@ -50,9 +84,17 @@ const ChallengeTeamModal = ({ targetTeamId, targetTeamName, onClose, onSuccess }
                     <button className="modal-close" onClick={onClose}><X size={20} /></button>
                 </div>
 
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: 20 }}>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: 16 }}>
                     <strong style={{ color: 'var(--accent)' }}>{targetTeamName}</strong> komandasına oyun dəvəti göndərirsiniz.
                 </p>
+
+                {(preferredDays?.length || preferredTimes?.length) ? (
+                    <div style={{ background: 'rgba(99,102,241,0.05)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: 10, padding: 12, marginBottom: 20, fontSize: '0.85rem' }}>
+                        <div style={{ color: 'var(--text-primary)', marginBottom: 6, fontWeight: 600 }}>Komandanın üstün tutduğu vaxtlar:</div>
+                        {preferredDays && preferredDays.length > 0 && <div style={{ color: 'var(--text-secondary)', marginBottom: 4 }}>📅 <b>Günlər:</b> {preferredDays.join(', ')}</div>}
+                        {preferredTimes && preferredTimes.length > 0 && <div style={{ color: 'var(--text-secondary)' }}>⏰ <b>Saatlar:</b> {preferredTimes.join(', ')}</div>}
+                    </div>
+                ) : null}
 
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                     <div className="form-group">
@@ -64,7 +106,7 @@ const ChallengeTeamModal = ({ targetTeamId, targetTeamName, onClose, onSuccess }
                             className="form-input"
                             value={matchDate}
                             onChange={(e) => setMatchDate(e.target.value)}
-                            min={new Date().toISOString().slice(0, 16)}
+                            min={new Date().toLocaleDateString('en-CA')} // To ensure they don't select past days but can select today
                             required
                         />
                     </div>

@@ -17,6 +17,10 @@ public class ApplicationDbContext : DbContext
     public DbSet<RefreshToken> RefreshTokens { get; set; }
     public DbSet<BlacklistedToken> BlacklistedTokens { get; set; }
     public DbSet<MatchRequest> MatchRequests { get; set; }
+    public DbSet<MatchListing> MatchListings { get; set; }
+    public DbSet<PlayerRating> PlayerRatings { get; set; }
+    public DbSet<CarouselItem> CarouselItems { get; set; }
+    public DbSet<Report> Reports { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -31,6 +35,7 @@ public class ApplicationDbContext : DbContext
             entity.Property(e => e.FullName).IsRequired().HasMaxLength(200);
             entity.Property(e => e.Email).IsRequired().HasMaxLength(255);
             entity.Property(e => e.StrikerAzId).IsRequired().HasMaxLength(20);
+            entity.Property(e => e.Role).IsRequired().HasMaxLength(50).HasDefaultValue("User");
         });
 
         // Team Configuration
@@ -40,6 +45,13 @@ public class ApplicationDbContext : DbContext
             entity.HasIndex(e => e.Name).IsUnique();
             entity.Property(e => e.Name).IsRequired().HasMaxLength(200);
             entity.Property(e => e.Description).HasMaxLength(1000);
+            
+            // Map RequiredPositions dictionary to a JSON string column
+            entity.Property(e => e.RequiredPositions)
+                .HasConversion(
+                    v => System.Text.Json.JsonSerializer.Serialize(v, (System.Text.Json.JsonSerializerOptions)null),
+                    v => System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, int>>(v, (System.Text.Json.JsonSerializerOptions)null) ?? new Dictionary<string, int>()
+                );
 
             entity.HasOne(e => e.Captain)
                 .WithMany(u => u.CaptainedTeams)
@@ -132,6 +144,61 @@ public class ApplicationDbContext : DbContext
             entity.HasOne(e => e.TargetTeam)
                 .WithMany(t => t.ReceivedMatchRequests)
                 .HasForeignKey(e => e.TargetTeamId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // MatchListing Configuration
+        modelBuilder.Entity<MatchListing>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.PreferredDays).HasMaxLength(200);
+            entity.Property(e => e.PreferredTimes).HasMaxLength(200);
+
+            entity.HasOne(e => e.Team)
+                .WithMany()
+                .HasForeignKey(e => e.TeamId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(e => e.TeamId).IsUnique(); // one listing per team
+        });
+
+        // PlayerRating Configuration
+        modelBuilder.Entity<PlayerRating>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.RatingValue).IsRequired();
+
+            entity.HasOne(e => e.Rater)
+                .WithMany(u => u.RatingsGiven)
+                .HasForeignKey(e => e.RaterId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.Ratee)
+                .WithMany(u => u.RatingsReceived)
+                .HasForeignKey(e => e.RateeId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // Report Configuration
+        modelBuilder.Entity<Report>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Reason).IsRequired().HasMaxLength(1000);
+            entity.Property(e => e.Status).IsRequired().HasMaxLength(50).HasDefaultValue("Pending");
+
+            entity.HasOne(e => e.ReporterUser)
+                .WithMany()
+                .HasForeignKey(e => e.ReporterUserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(e => e.ReportedUser)
+                .WithMany()
+                .HasForeignKey(e => e.ReportedUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.ReportedTeam)
+                .WithMany()
+                .HasForeignKey(e => e.ReportedTeamId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
     }

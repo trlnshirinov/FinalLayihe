@@ -42,6 +42,13 @@ export interface UserProfile {
     age?: number;
     position?: string;
     profilePictureUrl?: string;
+    playablePositions?: string;
+    playableLocations?: string;
+    averageRating: number;
+    totalRatings: number;
+    canRate: boolean;
+    role: string;
+    isBanned: boolean;
 }
 
 export interface UpdateProfileRequest {
@@ -49,10 +56,13 @@ export interface UpdateProfileRequest {
     mobileNumber: string;
     age: number;
     position: string;
+    playablePositions?: string;
+    playableLocations?: string;
 }
 
 // ─── Team Types ───────────────────────────────────────────────────────────────
 export interface CaptainInfo {
+    id?: string;
     userId: string;
     fullName: string;
 }
@@ -67,6 +77,7 @@ export interface TeamSummary {
     id: string;
     name: string;
     description: string;
+    logoUrl?: string;
     captainName: string;
     currentPlayerCount: number;
     targetPlayerCount: number;
@@ -74,14 +85,36 @@ export interface TeamSummary {
     averageAge: number;
 }
 
+export interface Team {
+    id: string;
+    name: string;
+    description: string;
+    captain: {
+        userId: string;
+        fullName: string;
+    };
+    roster: Array<{
+        userId: string;
+        fullName: string;
+        position: string;
+    }>;
+    openPositions: string[];
+    requiredPositions?: Record<string, number>;
+    averageAge: number;
+    targetPlayerCount: number;
+    logoUrl?: string;
+}
+
 export interface TeamDetail {
     id: string;
     name: string;
     description: string;
+    logoUrl?: string;
     captain: CaptainInfo;
     roster: RosterMember[];
     openPositions: string[];
     averageAge: number;
+    targetPlayerCount: number;
 }
 
 export interface CreateTeamRequest {
@@ -94,6 +127,7 @@ export interface UpdateTeamRequest {
     name: string;
     description: string;
     targetPlayerCount: number;
+    requiredPositions: Record<string, number>;
 }
 
 export interface ApplyToTeamRequest {
@@ -152,3 +186,78 @@ export interface RespondMatchRequest {
     status: 'Accepted' | 'Rejected';
 }
 
+// ─── Match Listing Types ──────────────────────────────────────────────────────
+export interface MatchListingItem {
+    id: string;
+    teamId: string;
+    teamName: string;
+    captainName: string;
+    currentPlayerCount: number;
+    preferredDays: string[];
+    preferredTimes: string[];
+    createdAt: string;
+}
+
+export interface CreateMatchListing {
+    currentPlayerCount: number;
+    preferredDays: string[];
+    preferredTimes: string[];
+}
+
+export interface PlayerSummary {
+    id: string;
+    strikerAzId: string;
+    fullName: string;
+    email: string;
+    mobileNumber?: string;
+    age?: number;
+    position?: string;
+    profilePictureUrl?: string;
+    playablePositions?: string;
+    playableLocations?: string;
+    averageRating: number;
+    totalRatings: number;
+    canRate: boolean;
+}
+
+// ─── Admin Types ──────────────────────────────────────────────────────────────
+export interface UserAdminResponse {
+    id: string;
+    strikerAzId: string;
+    fullName: string;
+    email: string;
+    role: string;
+    isBanned: boolean;
+    createdAt: string;
+}
+
+export interface CarouselItemResponse {
+    id: string;
+    title: string;
+    description?: string;
+    imageUrl: string;
+    orderIndex: number;
+}
+
+export interface ReportRequest {
+    reason: string;
+}
+
+export interface ResolveReportRequest {
+    adminReply?: string;
+    banReportedUser: boolean;
+}
+
+export interface ReportResponse {
+    id: string;
+    reporterUserId: string;
+    reporterName: string;
+    reportedUserId?: string;
+    reportedUserName?: string;
+    reportedTeamId?: string;
+    reportedTeamName?: string;
+    reason: string;
+    status: string;
+    adminReply?: string;
+    createdAt: string;
+}

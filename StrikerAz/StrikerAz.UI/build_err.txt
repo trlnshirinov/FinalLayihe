@@ -1,0 +1,8 @@
+﻿
+> strikeraz-ui@0.0.0 build
+> tsc -b && vite build
+
+src/components/PlayerDetailModal.tsx(21,30): error TS2339: Property 'ratePlayer' does not exist on type '{ getMe: () => Promise<AxiosResponse<UserProfile, any, {}>>; updateMe: (data: UpdateProfileRequest) => Promise<AxiosResponse<UserProfile, any, {}>>; uploadImage: (file: File) => Promise<...>; }'.
+src/pages/AdminDashboard.tsx(48,48): error TS6133: 'currentStatus' is declared but its value is never read.
+src/pages/ProfilePage.tsx(19,63): error TS2353: Object literal may only specify known properties, and 'playablePositions' does not exist in type 'UpdateProfileRequest | (() => UpdateProfileRequest)'.
+src/pages/ProfilePage.tsx(51,21): error TS2353: Object literal may only specify known properties, and 'playablePositions' does not exist in type 'SetStateAction<UpdateProfileRequest>'.

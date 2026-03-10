@@ -52,9 +52,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
+    const refreshUser = async () => {
+        try {
+            const { profileApi } = await import('../api/agent');
+            const res = await profileApi.getMe();
+            setUser(res.data);
+        } catch {
+            // ignore
+        }
+    };
+
     // On auth load
     useEffect(() => {
         if (accessToken) {
+            refreshUser();
             refreshMyTeam();
             refreshUnreadCount();
         }

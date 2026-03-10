@@ -1,6 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using StrikerAz.Application.Interfaces;
+using Microsoft.AspNetCore.Http;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 [ApiController]
 [Route("api/teams")]
@@ -8,10 +13,14 @@ using System.Security.Claims;
 public class TeamsController : ControllerBase
 {
     private readonly ITeamService _teamService;
+    private readonly IUploadService _uploadService;
+    private readonly ApplicationDbContext _context;
 
-    public TeamsController(ITeamService teamService)
+    public TeamsController(ITeamService teamService, IUploadService uploadService, ApplicationDbContext context)
     {
         _teamService = teamService;
+        _uploadService = uploadService;
+        _context = context;
     }
 
     private Guid GetCurrentUserId()
@@ -23,6 +32,7 @@ public class TeamsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<TeamDetailResponse>> CreateTeam([FromBody] CreateTeamRequest request)
     {
+        // ...
         try
         {
             var userId = GetCurrentUserId();
@@ -39,8 +49,35 @@ public class TeamsController : ControllerBase
         }
     }
 
+    [HttpPost("{teamId}/upload-logo")]
+    public async Task<IActionResult> UploadLogo(Guid teamId, IFormFile file)
+    {
+        var userId = GetCurrentUserId();
+        
+        try
+        {
+            var team = await _context.Teams.FindAsync(teamId);
+            if (team == null) return NotFound("Team not found");
+
+            if (team.CaptainId != userId)
+                return Forbid("Only the captain can upload team logo");
+
+            var logoUrl = await _uploadService.UploadImageAsync(file, "teams");
+            
+            team.LogoUrl = logoUrl;
+            team.UpdatedAt = DateTime.UtcNow;
+            await _context.SaveChangesAsync();
+
+            return Ok(new { logoUrl });
+        }
+        catch (ArgumentException ex) { return BadRequest(new { message = ex.Message }); }
+        catch (InvalidOperationException ex) { return BadRequest(new { message = ex.Message }); }
+        catch (Exception) { return StatusCode(500, new { message = "Loqo yüklənərkən xəta baş verdi." }); }
+    }
+
     [HttpGet("my")]
     public async Task<ActionResult<TeamDetailResponse>> GetMyTeam()
+    // ...
     {
         var userId = GetCurrentUserId();
         var team = await _teamService.GetMyTeamAsync(userId);
@@ -191,6 +228,29 @@ public class TeamsController : ControllerBase
             return NotFound(new { error = ex.Message });
         }
         catch (UnauthorizedAccessException ex)
+        {
+            return Forbid();
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+    }
+
+    [HttpDelete("{teamId}/members/{memberId}")]
+    public async Task<ActionResult> RemoveMember(Guid teamId, Guid memberId)
+    {
+        try
+        {
+            var userId = GetCurrentUserId();
+            await _teamService.RemoveMemberAsync(userId, teamId, memberId);
+            return NoContent();
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { error = ex.Message });
+        }
+        catch (UnauthorizedAccessException)
         {
             return Forbid();
         }

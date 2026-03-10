@@ -13,9 +13,29 @@ const TeamCard = ({ team }: Props) => {
     return (
         <div className="team-card" onClick={() => navigate(`/teams/${team.id}`)}>
             <div className="team-card-header">
-                <div>
-                    <div className="team-card-name">{team.name}</div>
-                    <div className="team-card-captain">⚽ {team.captainName}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <div style={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 12,
+                        backgroundColor: 'var(--bg-secondary)',
+                        color: 'var(--text-muted)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '1.2rem',
+                        fontWeight: 700,
+                        backgroundImage: team.logoUrl ? `url(https://localhost:7091${team.logoUrl})` : 'none',
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        flexShrink: 0
+                    }}>
+                        {!team.logoUrl && team.name.charAt(0)}
+                    </div>
+                    <div>
+                        <div className="team-card-name">{team.name}</div>
+                        <div className="team-card-captain">⚽ {team.captainName}</div>
+                    </div>
                 </div>
                 <ArrowRight size={18} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
             </div>
@@ -48,5 +68,4 @@ const TeamCard = ({ team }: Props) => {
         </div>
     );
 };
-
 export default TeamCard;

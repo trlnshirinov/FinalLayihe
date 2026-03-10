@@ -11,7 +11,9 @@ public class Team
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public int TargetPlayerCount { get; set; }
+    public Dictionary<string, int> RequiredPositions { get; set; } = new();
     public Guid CaptainId { get; set; }
+    public string? LogoUrl { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
 

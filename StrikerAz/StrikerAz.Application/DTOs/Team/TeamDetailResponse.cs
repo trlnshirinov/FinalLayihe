@@ -5,5 +5,8 @@
     CaptainInfo Captain,
     List<RosterMember> Roster,
     List<string> OpenPositions,
-    double AverageAge
+    Dictionary<string, int> RequiredPositions,
+    double AverageAge,
+    int TargetPlayerCount,
+    string? LogoUrl
 );

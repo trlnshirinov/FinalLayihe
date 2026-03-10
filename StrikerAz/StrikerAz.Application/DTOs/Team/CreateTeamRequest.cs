@@ -1,5 +1,6 @@
 ﻿public record CreateTeamRequest(
     string Name,
     string Description,
-    int TargetPlayerCount
+    int TargetPlayerCount,
+    Dictionary<string, int> RequiredPositions
 );

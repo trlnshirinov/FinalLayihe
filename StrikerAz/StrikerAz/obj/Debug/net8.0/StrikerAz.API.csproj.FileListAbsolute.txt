@@ -1,5 +1,6 @@
 C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\appsettings.Development.json
 C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\appsettings.json
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\StrikerAz.API.staticwebassets.runtime.json
 C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\StrikerAz.API.staticwebassets.endpoints.json
 C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\StrikerAz.API.exe
 C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\StrikerAz.API.deps.json

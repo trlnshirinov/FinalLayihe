@@ -28,6 +28,7 @@ public class TokenService : ITokenService
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new Claim(JwtRegisteredClaimNames.Email, user.Email),
             new Claim("strikerAzId", user.StrikerAzId),
+            new Claim(ClaimTypes.Role, user.Role), // Admin panel permissions
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
 

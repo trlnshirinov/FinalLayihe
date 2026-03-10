@@ -2,6 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using StrikerAz.Application.Interfaces;
+using StrikerAz.Infrastructure.Services;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddHttpContextAccessor();
 
 // Swagger/OpenAPI configuration with JWT support
 builder.Services.AddSwaggerGen(options =>
@@ -95,10 +98,13 @@ builder.Services.AddScoped<IProfileService, ProfileService>();
 builder.Services.AddScoped<ITeamService, TeamService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<StrikerAz.Application.Interfaces.IMatchRequestService, StrikerAz.Infrastructure.Services.MatchRequestService>();
+builder.Services.AddScoped<IMatchListingService, MatchListingService>();
 builder.Services.AddSingleton<ITokenService>(sp =>
     new TokenService(secretKey, issuer, audience));
 
 
+
+builder.Services.AddScoped<IUploadService, UploadService>();
 
 var app = builder.Build();
 
@@ -113,7 +119,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-
+app.UseStaticFiles(); // Added to serve images from wwwroot
 
 app.UseCors("CorsPolicy");
 app.UseHttpsRedirection();

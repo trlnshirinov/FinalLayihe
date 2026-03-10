@@ -44,6 +44,9 @@ public class AuthService : IAuthService
         if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
             throw new UnauthorizedAccessException("Invalid email or password");
 
+        if (user.IsBanned)
+            throw new UnauthorizedAccessException("Your account has been banned by an administrator.");
+
         return await GenerateTokensForUserAsync(user);
     }
 

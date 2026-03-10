@@ -152,6 +152,72 @@ namespace StrikerAz.Infrastructure.Migrations
                     b.ToTable("RefreshTokens");
                 });
 
+            modelBuilder.Entity("StrikerAz.Domain.Entities.CarouselItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CarouselItems");
+                });
+
+            modelBuilder.Entity("StrikerAz.Domain.Entities.MatchListing", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CurrentPlayerCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PreferredDays")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("PreferredTimes")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TeamId")
+                        .IsUnique();
+
+                    b.ToTable("MatchListings");
+                });
+
             modelBuilder.Entity("StrikerAz.Domain.Entities.MatchRequest", b =>
                 {
                     b.Property<Guid>("Id")
@@ -197,6 +263,77 @@ namespace StrikerAz.Infrastructure.Migrations
                     b.ToTable("MatchRequests");
                 });
 
+            modelBuilder.Entity("StrikerAz.Domain.Entities.PlayerRating", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("RateeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RaterId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("RatingValue")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RateeId");
+
+                    b.HasIndex("RaterId");
+
+                    b.ToTable("PlayerRatings");
+                });
+
+            modelBuilder.Entity("StrikerAz.Domain.Entities.Report", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AdminReply")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid?>("ReportedTeamId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ReportedUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ReporterUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("Pending");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReportedTeamId");
+
+                    b.HasIndex("ReportedUserId");
+
+                    b.HasIndex("ReporterUserId");
+
+                    b.ToTable("Reports");
+                });
+
             modelBuilder.Entity("Team", b =>
                 {
                     b.Property<Guid>("Id")
@@ -214,10 +351,17 @@ namespace StrikerAz.Infrastructure.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<string>("LogoUrl")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("RequiredPositions")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("TargetPlayerCount")
                         .HasColumnType("int");
@@ -280,6 +424,9 @@ namespace StrikerAz.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<bool>("IsBanned")
+                        .HasColumnType("bit");
+
                     b.Property<string>("MobileNumber")
                         .HasColumnType("nvarchar(max)");
 
@@ -287,11 +434,24 @@ namespace StrikerAz.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PlayableLocations")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PlayablePositions")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Position")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ProfilePictureUrl")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("User");
 
                     b.Property<string>("StrikerAzId")
                         .IsRequired()
@@ -353,6 +513,17 @@ namespace StrikerAz.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("StrikerAz.Domain.Entities.MatchListing", b =>
+                {
+                    b.HasOne("Team", "Team")
+                        .WithMany()
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Team");
+                });
+
             modelBuilder.Entity("StrikerAz.Domain.Entities.MatchRequest", b =>
                 {
                     b.HasOne("Team", "RequesterTeam")
@@ -370,6 +541,50 @@ namespace StrikerAz.Infrastructure.Migrations
                     b.Navigation("RequesterTeam");
 
                     b.Navigation("TargetTeam");
+                });
+
+            modelBuilder.Entity("StrikerAz.Domain.Entities.PlayerRating", b =>
+                {
+                    b.HasOne("User", "Ratee")
+                        .WithMany("RatingsReceived")
+                        .HasForeignKey("RateeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("User", "Rater")
+                        .WithMany("RatingsGiven")
+                        .HasForeignKey("RaterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Ratee");
+
+                    b.Navigation("Rater");
+                });
+
+            modelBuilder.Entity("StrikerAz.Domain.Entities.Report", b =>
+                {
+                    b.HasOne("Team", "ReportedTeam")
+                        .WithMany()
+                        .HasForeignKey("ReportedTeamId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("User", "ReportedUser")
+                        .WithMany()
+                        .HasForeignKey("ReportedUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("User", "ReporterUser")
+                        .WithMany()
+                        .HasForeignKey("ReporterUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ReportedTeam");
+
+                    b.Navigation("ReportedUser");
+
+                    b.Navigation("ReporterUser");
                 });
 
             modelBuilder.Entity("Team", b =>
@@ -420,6 +635,10 @@ namespace StrikerAz.Infrastructure.Migrations
                     b.Navigation("JoinRequests");
 
                     b.Navigation("Notifications");
+
+                    b.Navigation("RatingsGiven");
+
+                    b.Navigation("RatingsReceived");
 
                     b.Navigation("TeamMemberships");
                 });

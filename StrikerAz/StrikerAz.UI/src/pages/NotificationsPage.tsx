@@ -167,39 +167,51 @@ const NotificationsPage = () => {
                                     </div>
                                 </div>
 
-                                {/* Join Request action buttons */}
+                                {/* Join Request action buttons or Result */}
                                 {n.type === 'JoinRequest' && n.relatedId && n.relatedTeamId && (
-                                    <div style={{ display: 'flex', gap: 8, paddingLeft: 34 }}>
-                                        <button
-                                            onClick={() => handleJoinRespond(n, 'accept')}
-                                            disabled={joinRespondingId === n.id}
-                                            style={{
-                                                display: 'flex', alignItems: 'center', gap: 5,
-                                                padding: '7px 16px', borderRadius: 8, border: 'none',
-                                                background: 'linear-gradient(135deg, #22c55e, #16a34a)',
-                                                color: '#fff', fontWeight: 600, fontSize: '0.85rem',
-                                                cursor: joinRespondingId === n.id ? 'not-allowed' : 'pointer',
-                                                opacity: joinRespondingId === n.id ? 0.6 : 1,
-                                            }}
-                                        >
-                                            <Check size={14} /> Qəbul Et
-                                        </button>
-                                        <button
-                                            onClick={() => handleJoinRespond(n, 'reject')}
-                                            disabled={joinRespondingId === n.id}
-                                            style={{
-                                                display: 'flex', alignItems: 'center', gap: 5,
-                                                padding: '7px 16px', borderRadius: 8,
-                                                border: '1px solid rgba(239,68,68,0.4)',
-                                                background: 'rgba(239,68,68,0.08)',
-                                                color: '#ef4444', fontWeight: 600, fontSize: '0.85rem',
-                                                cursor: joinRespondingId === n.id ? 'not-allowed' : 'pointer',
-                                                opacity: joinRespondingId === n.id ? 0.6 : 1,
-                                            }}
-                                        >
-                                            <X size={14} /> Rədd Et
-                                        </button>
-                                    </div>
+                                    <>
+                                        {n.message.includes('Qəbul edildi') ? (
+                                            <div style={{ paddingLeft: 34, color: '#22c55e', fontSize: '0.9rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
+                                                <Check size={18} /> Qəbul edildi
+                                            </div>
+                                        ) : n.message.includes('Rədd edildi') ? (
+                                            <div style={{ paddingLeft: 34, color: '#ef4444', fontSize: '0.9rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
+                                                <X size={18} /> Rədd edildi
+                                            </div>
+                                        ) : (
+                                            <div style={{ display: 'flex', gap: 8, paddingLeft: 34 }}>
+                                                <button
+                                                    onClick={() => handleJoinRespond(n, 'accept')}
+                                                    disabled={joinRespondingId === n.id}
+                                                    style={{
+                                                        display: 'flex', alignItems: 'center', gap: 5,
+                                                        padding: '7px 16px', borderRadius: 8, border: 'none',
+                                                        background: 'linear-gradient(135deg, #22c55e, #16a34a)',
+                                                        color: '#fff', fontWeight: 600, fontSize: '0.85rem',
+                                                        cursor: joinRespondingId === n.id ? 'not-allowed' : 'pointer',
+                                                        opacity: joinRespondingId === n.id ? 0.6 : 1,
+                                                    }}
+                                                >
+                                                    <Check size={14} /> Qəbul Et
+                                                </button>
+                                                <button
+                                                    onClick={() => handleJoinRespond(n, 'reject')}
+                                                    disabled={joinRespondingId === n.id}
+                                                    style={{
+                                                        display: 'flex', alignItems: 'center', gap: 5,
+                                                        padding: '7px 16px', borderRadius: 8,
+                                                        border: '1px solid rgba(239,68,68,0.4)',
+                                                        background: 'rgba(239,68,68,0.08)',
+                                                        color: '#ef4444', fontWeight: 600, fontSize: '0.85rem',
+                                                        cursor: joinRespondingId === n.id ? 'not-allowed' : 'pointer',
+                                                        opacity: joinRespondingId === n.id ? 0.6 : 1,
+                                                    }}
+                                                >
+                                                    <X size={14} /> Rədd Et
+                                                </button>
+                                            </div>
+                                        )}
+                                    </>
                                 )}
                             </div>
                         ))}

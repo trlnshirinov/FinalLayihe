@@ -1,10 +1,10 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { authApi } from '../api/agent';
-import { Bell, Users, User, LogOut } from 'lucide-react';
+import { Bell, Users, User, LogOut, Shield } from 'lucide-react';
 
 const Navbar = () => {
-    const { logout, unreadCount } = useAuth();
+    const { user, logout, unreadCount } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -19,18 +19,32 @@ const Navbar = () => {
 
     return (
         <nav className="navbar">
-            <div className="navbar-brand" onClick={() => navigate('/teams')} style={{ cursor: 'pointer' }}>
+            <div className="navbar-brand" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
                 <span className="ball-icon">⚽</span>
                 <span>StrikerAz</span>
             </div>
 
             <div className="navbar-links">
                 <button
+                    className={`nav-link${location.pathname === '/' ? ' active' : ''}`}
+                    onClick={() => navigate('/')}
+                >
+                    Ana Səhifə
+                </button>
+                <button
                     className={`nav-link${isActive('/teams') ? ' active' : ''}`}
                     onClick={() => navigate('/teams')}
                 >
                     <Users size={16} />
                     Komandalar
+                </button>
+
+                <button
+                    className={`nav-link${isActive('/my-team') ? ' active' : ''}`}
+                    onClick={() => navigate('/my-team')}
+                >
+                    <Shield size={16} />
+                    Komandam
                 </button>
 
                 <button
@@ -64,6 +78,16 @@ const Navbar = () => {
                     <User size={16} />
                     Profil
                 </button>
+
+                {user?.role === 'Admin' && (
+                    <button
+                        className={`nav-link${isActive('/admin') ? ' active' : ''}`}
+                        onClick={() => navigate('/admin')}
+                        style={{ color: '#ecfdf5', background: 'var(--primary-color)', padding: '6px 16px', borderRadius: '4px', marginLeft: '8px' }}
+                    >
+                        Admin Panel
+                    </button>
+                )}
 
                 <button className="logout-btn" onClick={handleLogout}>
                     <LogOut size={16} />

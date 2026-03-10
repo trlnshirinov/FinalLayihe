@@ -31,6 +31,7 @@ public class TeamService : ITeamService
             Name = request.Name,
             Description = request.Description,
             TargetPlayerCount = request.TargetPlayerCount,
+            RequiredPositions = request.RequiredPositions,
             CaptainId = userId,
             CreatedAt = DateTime.UtcNow
         };
@@ -74,7 +75,8 @@ public class TeamService : ITeamService
             t.Members.Count,
             t.TargetPlayerCount,
             GetOpenPositions(t),
-            GetAverageAge(t)
+            GetAverageAge(t),
+            t.LogoUrl
         )).ToList();
 
         // Apply position filter
@@ -108,7 +110,10 @@ public class TeamService : ITeamService
             new CaptainInfo(team.Captain.Id, team.Captain.FullName),
             team.Members.Select(m => new RosterMember(m.User.Id, m.User.FullName, m.Position)).ToList(),
             GetOpenPositions(team),
-            GetAverageAge(team)
+            team.RequiredPositions,
+            GetAverageAge(team),
+            team.TargetPlayerCount,
+            team.LogoUrl
         );
     }
 
@@ -129,7 +134,10 @@ public class TeamService : ITeamService
             new CaptainInfo(team.Captain.Id, team.Captain.FullName),
             team.Members.Select(m => new RosterMember(m.User.Id, m.User.FullName, m.Position)).ToList(),
             GetOpenPositions(team),
-            GetAverageAge(team)
+            team.RequiredPositions,
+            GetAverageAge(team),
+            team.TargetPlayerCount,
+            team.LogoUrl
         );
     }
 
@@ -146,6 +154,7 @@ public class TeamService : ITeamService
         team.Name = request.Name;
         team.Description = request.Description;
         team.TargetPlayerCount = request.TargetPlayerCount;
+        team.RequiredPositions = request.RequiredPositions;
         team.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync();
@@ -157,6 +166,20 @@ public class TeamService : ITeamService
         var team = await _context.Teams.FindAsync(teamId);
         if (team == null) throw new KeyNotFoundException("Team not found");
         if (team.CaptainId != userId) throw new UnauthorizedAccessException("Only the captain can delete the team");
+
+        // Manually delete related entities with Restrict constraints
+        var matchRequests = await _context.MatchRequests
+            .Where(mr => mr.RequesterTeamId == teamId || mr.TargetTeamId == teamId)
+            .ToListAsync();
+        _context.MatchRequests.RemoveRange(matchRequests);
+
+        var teamReports = await _context.Reports
+            .Where(r => r.ReportedTeamId == teamId)
+            .ToListAsync();
+        _context.Reports.RemoveRange(teamReports);
+
+        var matchListing = await _context.MatchListings.FirstOrDefaultAsync(m => m.TeamId == teamId);
+        if (matchListing != null) _context.MatchListings.Remove(matchListing);
 
         _context.Teams.Remove(team);
         await _context.SaveChangesAsync();
@@ -250,12 +273,37 @@ public class TeamService : ITeamService
         };
 
         _context.TeamMembers.Add(teamMember);
+
+        // Decrease the required positions count if applicable
+        if (team.RequiredPositions != null && team.RequiredPositions.ContainsKey(request.Position))
+        {
+            if (team.RequiredPositions[request.Position] > 0)
+            {
+                team.RequiredPositions[request.Position]--;
+                _context.Teams.Update(team);
+            }
+        }
+
+        // Update the original notification
+        var originalNotif = await _context.Notifications
+            .FirstOrDefaultAsync(n => n.RecipientUserId == userId && n.Type == "JoinRequest" && n.RelatedId == requestId);
+        
+        if (originalNotif != null)
+        {
+            if (!originalNotif.Message.EndsWith(" ✅ Qəbul edildi"))
+            {
+                originalNotif.Message += " ✅ Qəbul edildi";
+            }
+            originalNotif.Type = null; // Removing type so the buttons don't show up again
+            originalNotif.IsRead = true;
+        }
+
         await _context.SaveChangesAsync();
 
         // Send notification to applicant
         await _notificationService.CreateNotificationAsync(
             request.UserId,
-            $"Congratulations! You have been accepted to join {team.Name}"
+            $"Təbriklər! Sizin {team.Name} komandasına qoşulmaq istəyiniz qəbul edildi"
         );
     }
 
@@ -274,20 +322,64 @@ public class TeamService : ITeamService
 
         request.Status = "Rejected";
         request.ProcessedAt = DateTime.UtcNow;
+
+        // Update the original notification
+        var originalNotif = await _context.Notifications
+            .FirstOrDefaultAsync(n => n.RecipientUserId == userId && n.Type == "JoinRequest" && n.RelatedId == requestId);
+        
+        if (originalNotif != null)
+        {
+            if (!originalNotif.Message.EndsWith(" ❌ Rədd edildi"))
+            {
+                originalNotif.Message += " ❌ Rədd edildi";
+            }
+            originalNotif.Type = null; // Removing type so the buttons don't show up again
+            originalNotif.IsRead = true;
+        }
+
         await _context.SaveChangesAsync();
 
         // Send notification to applicant
         await _notificationService.CreateNotificationAsync(
             request.UserId,
-            $"Your application to join {team.Name} has been declined"
+            $"Təəssüf ki, sizin {team.Name} komandasına qoşulmaq istəyiniz rədd edildi"
         );
+    }
+
+    public async Task RemoveMemberAsync(Guid userId, Guid teamId, Guid memberId)
+    {
+        var team = await _context.Teams.FindAsync(teamId);
+        if (team == null) throw new KeyNotFoundException("Team not found");
+        if (team.CaptainId != userId) throw new UnauthorizedAccessException("Only the captain can remove members");
+        if (team.CaptainId == memberId) throw new InvalidOperationException("Captain cannot remove themselves");
+
+        var memberToRemove = await _context.TeamMembers.FirstOrDefaultAsync(tm => tm.TeamId == teamId && tm.UserId == memberId);
+        if (memberToRemove == null) throw new KeyNotFoundException("Member not found in the team");
+
+        _context.TeamMembers.Remove(memberToRemove);
+
+        // Increase position count back if applicable
+        if (team.RequiredPositions != null && team.RequiredPositions.ContainsKey(memberToRemove.Position))
+        {
+            team.RequiredPositions[memberToRemove.Position]++;
+            _context.Teams.Update(team);
+        }
+
+        await _context.SaveChangesAsync();
+        
+        // Notify the removed user
+        await _notificationService.CreateNotificationAsync(memberId, $"Siz {team.Name} komandasından xaric edildiniz.");
     }
 
     private List<string> GetOpenPositions(Team team)
     {
-        var allPositions = new[] { "Goalkeeper", "Defender", "Midfielder", "Forward" };
-        var filledPositions = team.Members.Select(m => m.Position).ToList();
-        return allPositions.Where(p => !filledPositions.Contains(p)).ToList();
+        if (team.RequiredPositions == null || !team.RequiredPositions.Any())
+            return new List<string>();
+
+        return team.RequiredPositions
+            .Where(kp => kp.Value > 0)
+            .Select(kp => kp.Key)
+            .ToList();
     }
 
     private double GetAverageAge(Team team)

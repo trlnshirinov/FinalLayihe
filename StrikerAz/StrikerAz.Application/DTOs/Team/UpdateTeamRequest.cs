@@ -4,5 +4,6 @@ public record RosterMember(Guid UserId, string FullName, string Position);
 public record UpdateTeamRequest(
     string Name,
     string Description,
-    int TargetPlayerCount
+    int TargetPlayerCount,
+    Dictionary<string, int> RequiredPositions
 );
