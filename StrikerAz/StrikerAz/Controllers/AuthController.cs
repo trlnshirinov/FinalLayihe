@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using StrikerAz.Application.Interfaces;
 using System.Security.Claims;
 
 [ApiController]
@@ -7,10 +8,12 @@ using System.Security.Claims;
 public class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
+    private readonly IMailService _mailService;
 
-    public AuthController(IAuthService authService)
+    public AuthController(IAuthService authService, IMailService mailService)
     {
         _authService = authService;
+        _mailService = mailService;
     }
 
     [HttpPost("register")]
@@ -25,6 +28,10 @@ public class AuthController : ControllerBase
         catch (InvalidOperationException ex)
         {
             return BadRequest(new { error = ex.Message });
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new { error = "An internal server error occurred while registering.", details = ex.Message });
         }
     }
 
@@ -82,5 +89,26 @@ public class AuthController : ControllerBase
     {
         await _authService.ForgotPasswordAsync(request);
         return Ok(new { message = "If the email exists, a password reset link has been sent" });
+    }
+
+    [HttpGet("verify-email")]
+    [AllowAnonymous]
+    public async Task<ActionResult> VerifyEmail([FromQuery] string token)
+    {
+        try
+        {
+            await _authService.VerifyEmailAsync(token);
+            // Redirect to frontend login page with success flag
+            return Redirect("http://localhost:5173/login?verified=true");
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            // Redirect to frontend login page with error
+            return Redirect($"http://localhost:5173/login?error={Uri.EscapeDataString(ex.Message)}");
+        }
+        catch (Exception)
+        {
+            return Redirect("http://localhost:5173/login?error=VerificationFailed");
+        }
     }
 }

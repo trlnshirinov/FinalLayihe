@@ -24,6 +24,7 @@ public class User
     // Admin & Auth
     public string Role { get; set; } = "User"; // Default olaraq "User", adminlər üçün "Admin"
     public bool IsBanned { get; set; } = false;
+    public bool IsEmailVerified { get; set; } = false;
 
     // Navigation properties
     public ICollection<Team> CaptainedTeams { get; set; } = new List<Team>();

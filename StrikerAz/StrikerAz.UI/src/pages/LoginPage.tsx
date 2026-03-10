@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { authApi } from '../api/agent';
 import { useAuth } from '../context/AuthContext';
 import type { LoginRequest } from '../types';
@@ -7,10 +7,22 @@ import { LogIn } from 'lucide-react';
 
 const LoginPage = () => {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
     const { login } = useAuth();
     const [form, setForm] = useState<LoginRequest>({ email: '', password: '' });
     const [error, setError] = useState('');
+    const [successMsg, setSuccessMsg] = useState('');
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        if (searchParams.get('verified') === 'true') {
+            setSuccessMsg('Email ünvanınız uğurla təsdiqləndi! İndi daxil ola bilərsiniz.');
+        }
+        const urlError = searchParams.get('error');
+        if (urlError) {
+            setError(decodeURIComponent(urlError));
+        }
+    }, [searchParams]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -40,6 +52,7 @@ const LoginPage = () => {
                     <p>Futbol komandanı tap, ozunu göstər</p>
                 </div>
 
+                {successMsg && <div className="alert alert-success" style={{ backgroundColor: '#d4edda', color: '#155724', padding: '10px', borderRadius: '4px', marginBottom: '15px' }}>{successMsg}</div>}
                 {error && <div className="alert alert-error">{error}</div>}
 
                 <form onSubmit={handleSubmit}>

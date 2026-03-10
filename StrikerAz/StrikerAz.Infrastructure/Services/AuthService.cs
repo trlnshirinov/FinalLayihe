@@ -1,16 +1,19 @@
-﻿using BCrypt.Net;
+using BCrypt.Net;
 using Microsoft.EntityFrameworkCore;
+using StrikerAz.Application.Interfaces;
 
 public class AuthService : IAuthService
 {
     private readonly ApplicationDbContext _context;
     private readonly ITokenService _tokenService;
+    private readonly IMailService _mailService;
     private static readonly TimeSpan RefreshTokenLifetime = TimeSpan.FromDays(30);
 
-    public AuthService(ApplicationDbContext context, ITokenService tokenService)
+    public AuthService(ApplicationDbContext context, ITokenService tokenService, IMailService mailService)
     {
         _context = context;
         _tokenService = tokenService;
+        _mailService = mailService;
     }
 
     public async Task<RegisterUserResponse> RegisterAsync(RegisterUserRequest request)
@@ -28,11 +31,38 @@ public class AuthService : IAuthService
             FullName = request.FullName,
             Email = request.Email,
             PasswordHash = passwordHash,
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = DateTime.UtcNow,
+            IsEmailVerified = false
         };
 
         _context.Users.Add(user);
+
+        // Generate Verification Token
+        var tokenValue = Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(64));
+        var verificationToken = new StrikerAz.Domain.Entities.EmailVerificationToken
+        {
+            Id = Guid.NewGuid(),
+            Token = tokenValue,
+            UserId = user.Id,
+            CreatedAt = DateTime.UtcNow,
+            ExpiresAt = DateTime.UtcNow.AddHours(24),
+            IsUsed = false
+        };
+
+        _context.EmailVerificationTokens.Add(verificationToken);
+
         await _context.SaveChangesAsync();
+
+        // Send Email
+        var verificationUrl = $"https://localhost:7091/api/auth/verify-email?token={Uri.EscapeDataString(tokenValue)}";
+        var emailBody = $@"
+            <h1>Welcome to StrikerAz, {user.FullName}!</h1>
+            <p>Please confirm your email address by clicking the link below:</p>
+            <p><a href='{verificationUrl}'>Verify Email</a></p>
+            <p>If you did not create an account, no further action is required.</p>
+        ";
+
+        await _mailService.SendEmailAsync(user.Email, "Verify your StrikerAz Account", emailBody);
 
         return new RegisterUserResponse(user.Id, user.StrikerAzId, user.FullName, user.Email);
     }
@@ -43,6 +73,9 @@ public class AuthService : IAuthService
 
         if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
             throw new UnauthorizedAccessException("Invalid email or password");
+
+        if (!user.IsEmailVerified)
+            throw new UnauthorizedAccessException("Please verify your email address before logging in.");
 
         if (user.IsBanned)
             throw new UnauthorizedAccessException("Your account has been banned by an administrator.");
@@ -109,6 +142,27 @@ public class AuthService : IAuthService
         var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == request.Email);
         if (user == null) return; // Email mövcudluğunu aşkar etmə
         // TODO: Reset token yarat və email göndər
+    }
+
+    public async Task VerifyEmailAsync(string token)
+    {
+        var verificationToken = await _context.EmailVerificationTokens
+            .Include(t => t.User)
+            .FirstOrDefaultAsync(t => t.Token == token);
+
+        if (verificationToken == null)
+            throw new UnauthorizedAccessException("Invalid verification token.");
+
+        if (verificationToken.IsUsed)
+            throw new UnauthorizedAccessException("This verification token has already been used.");
+
+        if (verificationToken.ExpiresAt < DateTime.UtcNow)
+            throw new UnauthorizedAccessException("This verification token has expired.");
+
+        verificationToken.IsUsed = true;
+        verificationToken.User.IsEmailVerified = true;
+
+        await _context.SaveChangesAsync();
     }
 
     // ─── Private Helpers ────────────────────────────────────────────

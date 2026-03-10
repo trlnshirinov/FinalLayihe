@@ -146,4 +146,9 @@ C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\obj\Debug\net8.0\refint\Strike
 C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\obj\Debug\net8.0\StrikerAz.API.pdb
 C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\obj\Debug\net8.0\StrikerAz.API.genruntimeconfig.cache
 C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\obj\Debug\net8.0\ref\StrikerAz.API.dll
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\BouncyCastle.Cryptography.dll
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\MailKit.dll
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\MimeKit.dll
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\System.Security.Cryptography.Pkcs.dll
+C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
 C:\Users\acern\Desktop\Layihe\StrikerAz\StrikerAz\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

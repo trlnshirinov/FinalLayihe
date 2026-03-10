@@ -1,3 +1,4 @@
 wwwroot\uploads\carousels\8f8eee52-e8eb-4ce9-9fb3-54d5f1dea1e5.jpg
 wwwroot\uploads\teams\081104ab-2c20-463c-aa9a-8460560b312f.jpg
+wwwroot\uploads\teams\ddc45a3f-d5d1-4560-bc13-e3018b6468db.jpg
 wwwroot\uploads\users\aead0f0a-6ae2-4eb3-a256-11f492bd6ff8.jpeg

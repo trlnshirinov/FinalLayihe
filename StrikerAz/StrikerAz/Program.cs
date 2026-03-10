@@ -66,7 +66,8 @@ builder.Services.AddCors(opt => {
 
 // Database configuration
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"),
+        sqlOptions => sqlOptions.MigrationsAssembly("StrikerAz.Infrastructure")));
         //sqlOptions => sqlOptions.MigrationsAssembly("DataAccessLayer")));
 
 // JWT Authentication configuration
@@ -101,10 +102,8 @@ builder.Services.AddScoped<StrikerAz.Application.Interfaces.IMatchRequestService
 builder.Services.AddScoped<IMatchListingService, MatchListingService>();
 builder.Services.AddSingleton<ITokenService>(sp =>
     new TokenService(secretKey, issuer, audience));
-
-
-
 builder.Services.AddScoped<IUploadService, UploadService>();
+builder.Services.AddScoped<IMailService, MailService>();
 
 var app = builder.Build();
 

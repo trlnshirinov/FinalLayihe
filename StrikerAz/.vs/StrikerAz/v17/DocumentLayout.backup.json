@@ -3,16 +3,35 @@
   "WorkspaceRootPath": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{F5CB8241-A415-4831-A8D0-7FE261EFBCE7}|StrikerAz\\StrikerAz.API.csproj|c:\\users\\acern\\desktop\\layihe\\strikeraz\\strikeraz\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F5CB8241-A415-4831-A8D0-7FE261EFBCE7}|StrikerAz\\StrikerAz.API.csproj|solutionrelative:strikeraz\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5CB8241-A415-4831-A8D0-7FE261EFBCE7}|StrikerAz\\StrikerAz.API.csproj|c:\\users\\acern\\desktop\\layihe\\strikeraz\\strikeraz\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F5CB8241-A415-4831-A8D0-7FE261EFBCE7}|StrikerAz\\StrikerAz.API.csproj|solutionrelative:strikeraz\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Migrations\\20260310194700_newMig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:StrikerAz.Infrastructure\\Migrations\\20260310194700_newMig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B98BE8D2-C580-433B-B6B3-671FAF924F6A}|StrikerAz.Infrastructure\\StrikerAz.Infrastructure.csproj|c:\\users\\acern\\desktop\\layihe\\strikeraz\\strikeraz.infrastructure\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B98BE8D2-C580-433B-B6B3-671FAF924F6A}|StrikerAz.Infrastructure\\StrikerAz.Infrastructure.csproj|solutionrelative:strikeraz.infrastructure\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5CB8241-A415-4831-A8D0-7FE261EFBCE7}|StrikerAz\\StrikerAz.API.csproj|c:\\users\\acern\\desktop\\layihe\\strikeraz\\strikeraz\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5CB8241-A415-4831-A8D0-7FE261EFBCE7}|StrikerAz\\StrikerAz.API.csproj|solutionrelative:strikeraz\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{94B88962-9479-4922-9A16-6FC7548AFAEB}|StrikerAz.Domain\\StrikerAz.Domain.csproj|c:\\users\\acern\\desktop\\layihe\\strikeraz\\strikeraz.domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{94B88962-9479-4922-9A16-6FC7548AFAEB}|StrikerAz.Domain\\StrikerAz.Domain.csproj|solutionrelative:strikeraz.domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B98BE8D2-C580-433B-B6B3-671FAF924F6A}|StrikerAz.Infrastructure\\StrikerAz.Infrastructure.csproj|c:\\users\\acern\\desktop\\layihe\\strikeraz\\strikeraz.infrastructure\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B98BE8D2-C580-433B-B6B3-671FAF924F6A}|StrikerAz.Infrastructure\\StrikerAz.Infrastructure.csproj|solutionrelative:strikeraz.infrastructure\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F5CB8241-A415-4831-A8D0-7FE261EFBCE7}|StrikerAz\\StrikerAz.API.csproj|c:\\users\\acern\\desktop\\layihe\\strikeraz\\strikeraz\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{F5CB8241-A415-4831-A8D0-7FE261EFBCE7}|StrikerAz\\StrikerAz.API.csproj|solutionrelative:strikeraz\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B98BE8D2-C580-433B-B6B3-671FAF924F6A}|StrikerAz.Infrastructure\\StrikerAz.Infrastructure.csproj|c:\\users\\acern\\desktop\\layihe\\strikeraz\\strikeraz.infrastructure\\services\\matchlistingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -75,6 +94,57 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "StrikerAz\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\appsettings.Development.json",
+              "RelativeToolTip": "StrikerAz\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-10T20:02:49.994Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "20260310194700_newMig.cs",
+              "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Migrations\\20260310194700_newMig.cs",
+              "RelativeDocumentMoniker": "StrikerAz.Infrastructure\\Migrations\\20260310194700_newMig.cs",
+              "ToolTip": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Migrations\\20260310194700_newMig.cs",
+              "RelativeToolTip": "StrikerAz.Infrastructure\\Migrations\\20260310194700_newMig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-10T19:47:00.604Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Microsoft.Common.CurrentVersion.targets",
+              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ViewState": "AgIAANUTAAAAAAAAAAAowO4TAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-03-10T19:43:41.17Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "StrikerAz.Infrastructure\\Services\\AuthService.cs",
+              "ToolTip": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Services\\AuthService.cs",
+              "RelativeToolTip": "StrikerAz.Infrastructure\\Services\\AuthService.cs",
+              "ViewState": "AgIAAAYAAACAZmZmZmYEwAgAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-10T19:36:08.701Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Domain\\Entities\\User.cs",
               "RelativeDocumentMoniker": "StrikerAz.Domain\\Entities\\User.cs",
@@ -82,24 +152,11 @@
               "RelativeToolTip": "StrikerAz.Domain\\Entities\\User.cs",
               "ViewState": "AgIAABYAAAAAnJmZmZkDwCUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-08T20:40:43.69Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-08T20:40:43.69Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "MatchListingService.cs",
-              "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Services\\MatchListingService.cs",
-              "RelativeDocumentMoniker": "StrikerAz.Infrastructure\\Services\\MatchListingService.cs",
-              "ToolTip": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Services\\MatchListingService.cs",
-              "RelativeToolTip": "StrikerAz.Infrastructure\\Services\\MatchListingService.cs",
-              "ViewState": "AgIAAD8AAAAAAAAAAAAAwFoAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-07T09:43:54.244Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 10,
               "Title": "20260306073704_new MigrationforMatching.cs",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Migrations\\20260306073704_new MigrationforMatching.cs",
               "RelativeDocumentMoniker": "StrikerAz.Infrastructure\\Migrations\\20260306073704_new MigrationforMatching.cs",
@@ -111,7 +168,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 7,
               "Title": "ApplicationDbContext.cs",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Data\\ApplicationDbContext.cs",
               "RelativeDocumentMoniker": "StrikerAz.Infrastructure\\Data\\ApplicationDbContext.cs",
@@ -123,7 +180,32 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\appsettings.json",
+              "RelativeDocumentMoniker": "StrikerAz\\appsettings.json",
+              "ToolTip": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\appsettings.json",
+              "RelativeToolTip": "StrikerAz\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-04T21:00:44.369Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "StrikerAz\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "StrikerAz\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAoAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-10T19:36:13.011Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "MatchRequest.cs",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Domain\\Entities\\MatchRequest.cs",
               "RelativeDocumentMoniker": "StrikerAz.Domain\\Entities\\MatchRequest.cs",
@@ -135,7 +217,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 12,
               "Title": "StrikerAz.Infrastructure.csproj",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\StrikerAz.Infrastructure.csproj",
               "RelativeDocumentMoniker": "StrikerAz.Infrastructure\\StrikerAz.Infrastructure.csproj",
@@ -143,11 +225,12 @@
               "RelativeToolTip": "StrikerAz.Infrastructure\\StrikerAz.Infrastructure.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-03-06T07:35:21.156Z"
+              "WhenOpened": "2026-03-06T07:35:21.156Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 13,
               "Title": "MatchRequestDto.cs",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Application\\DTOs\\MatchRequest\\MatchRequestDto.cs",
               "RelativeDocumentMoniker": "StrikerAz.Application\\DTOs\\MatchRequest\\MatchRequestDto.cs",
@@ -159,19 +242,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\appsettings.json",
-              "RelativeDocumentMoniker": "StrikerAz\\appsettings.json",
-              "ToolTip": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\appsettings.json",
-              "RelativeToolTip": "StrikerAz\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAACLAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-03-04T21:00:44.369Z"
+              "DocumentIndex": 8,
+              "Title": "MatchListingService.cs",
+              "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Services\\MatchListingService.cs",
+              "RelativeDocumentMoniker": "StrikerAz.Infrastructure\\Services\\MatchListingService.cs",
+              "ToolTip": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Services\\MatchListingService.cs",
+              "RelativeToolTip": "StrikerAz.Infrastructure\\Services\\MatchListingService.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAwFoAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-07T09:43:54.244Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 15,
               "Title": "MatchRequestsController.cs",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\Controllers\\MatchRequestsController.cs",
               "RelativeDocumentMoniker": "StrikerAz\\Controllers\\MatchRequestsController.cs",
@@ -183,7 +266,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 9,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\Program.cs",
               "RelativeDocumentMoniker": "StrikerAz\\Program.cs",
@@ -195,7 +278,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 14,
               "Title": "MatchRequestService.cs",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Services\\MatchRequestService.cs",
               "RelativeDocumentMoniker": "StrikerAz.Infrastructure\\Services\\MatchRequestService.cs",
@@ -207,7 +290,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 19,
               "Title": "20260304210336_AddDatabaseSchema.cs",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Infrastructure\\Migrations\\20260304210336_AddDatabaseSchema.cs",
               "RelativeDocumentMoniker": "StrikerAz.Infrastructure\\Migrations\\20260304210336_AddDatabaseSchema.cs",
@@ -219,7 +302,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 16,
               "Title": "StrikerAz.API.csproj",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz\\StrikerAz.API.csproj",
               "RelativeDocumentMoniker": "StrikerAz\\StrikerAz.API.csproj",
@@ -227,11 +310,12 @@
               "RelativeToolTip": "StrikerAz\\StrikerAz.API.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-03-04T21:00:35.181Z"
+              "WhenOpened": "2026-03-04T21:00:35.181Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 18,
               "Title": "StrikerAz.Domain.csproj",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Domain\\StrikerAz.Domain.csproj",
               "RelativeDocumentMoniker": "StrikerAz.Domain\\StrikerAz.Domain.csproj",
@@ -239,11 +323,12 @@
               "RelativeToolTip": "StrikerAz.Domain\\StrikerAz.Domain.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-03-04T20:52:50.399Z"
+              "WhenOpened": "2026-03-04T20:52:50.399Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 17,
               "Title": "StrikerAz.Application.csproj",
               "DocumentMoniker": "C:\\Users\\acern\\Desktop\\Layihe\\StrikerAz\\StrikerAz.Application\\StrikerAz.Application.csproj",
               "RelativeDocumentMoniker": "StrikerAz.Application\\StrikerAz.Application.csproj",
@@ -251,7 +336,8 @@
               "RelativeToolTip": "StrikerAz.Application\\StrikerAz.Application.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-03-04T20:52:39.322Z"
+              "WhenOpened": "2026-03-04T20:52:39.322Z",
+              "EditorCaption": ""
             }
           ]
         }
